@@ -1,0 +1,35 @@
+#+FILETAGS: :linux:
+
+* flashcard 1
+:PROPERTIES:
+:CATEGORY: flash
+:REVISION_DATE: 2026-10-20T10:34:00
+:END:
+
+yolo yolo
+
+** Answer
+:PROPERTIES:
+:CUSTOM_ID: flashcard1
+:END:
+
+
+1. one
+2. two
+3. three
+
+flashcard 1 answer
+
+flashcard 1 answer another line, new paragraph?
+
+** Attempt 1
+:PROPERTIES:
+:CUSTOM_ID: attempt 1
+:END:
+
+
+attempt 1
+
+** Attempt 2
+
+attempt 2

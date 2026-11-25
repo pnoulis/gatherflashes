@@ -1,71 +1,39 @@
-(defun gatherflashes/org-get-ast ()
-  (org-element-parse-buffer))
+(setq TEST_DATA "/home/pnoulis/src/pnoulis/gatherflashes/flashcards-test-data.org")
+(setq TEST_DATA "/home/pnoulis/src/pnoulis/study/courses/data-structures-and-programming-techniques-cpsc223-spring2022-yale/flashcards.org")
+
+(add-to-list 'FLASHCARDDIRS "/home/pnoulis/src/pnoulis/study/courses/data-structures-and-programming-techniques-cpsc223-spring2022-yale/flashcards.org")
+
+()
+
+(progn
+  (save-current-buffer
+    (set-buffer (get-buffer-create "tmp-buffer"))
+    (erase-buffer)
+    (insert-file-contents-literally TEST_DATA)
+    (org-mode)
+    (flashcards/log
+     (org-element-parse-buffer 'greater-element))))
 
 
+(progn
+  (save-current-buffer
+    (set-buffer (get-buffer-create "tmp-buffer"))
+    (erase-buffer)
+    (insert-file-contents-literally TEST_DATA)
+    (org-mode)
+    (org-element-parse-buffer 'greater-element)
+    (dolist (flashcard (flashcards/normalize-flashcard-nodes
+                        (flashcards/filter-flashcard-nodes
+                         (org-element-parse-buffer 'greater-element) '("c"))))
+      (flashcards/log flashcard))
+    )
+  (let ((win (get-buffer-window "*Messages*" t)))
+    (select-frame-set-input-focus (window-frame win))
+    (select-window win))
+  )
 
-(defun read-stringified-list (&optional buffer-or-name)
-  (let ((buffer (or buffer-or-name (current-buffer))))
-    (with-temp-buffer
-      (insert "'")
-      (insert-buffer buffer)
-      (goto-char (point-min))
-      (replace-string-in-region "#" "")
-      (eval-buffer (current-buffer) t nil nil t))))
-  
-(defun gatherflashes/ast-flashcards ()
-  (org-element-map (read-stringified-list) 'headline
-    (lambda (headline)
-      (gatherflashes/message "thoeunth"))))
+(flashcards/log (flashcards/get-flashcards TEST_DATA))
+(flashcards/train)
 
-(with-current-buffer (get-cache-create "./tests/flash-cards.org" "ast" 'gatherflashes/org-get-ast)
-  (print "hello")
-  (gatherflashes/ast-flashcards))
-
-(get-cache-create "./tests/flash-cards.org" "ast" 'gatherflashes/org-get-ast t)
-(get-cache-create (get-buffer "cache.flash-cards.ast") "ast" 'gatherflashes/org-get-ast)
-
-
-(with-current-buffer (create-file-buffer "./tests/flash-cards-org")
-  (message (format "%S" (org-element-parse-buffer))))
-(with-current-buffer ())
-
-(read-stringified-list "cache.flash-cards.ast")
-(eval-buffer "cache.flash-cards.ast" t nil nil t)
-
-(get-cache-create "cache.flash-cards.ast" "ast" 'gatherflashes/org-get-ast)
-
-
-(get-buffer "cache.flash-cards.ast")
-(time-subtract '(0 0 0 0) '(0 0 0 0))
-
-(time-convert 0 'integer)
-
-(get-buffer "cache.flash-cards.ast")
-
-
-(get-path-or-name "cache.flash-cards.ast")
-(file-name-nondirectory (get-path-or-name (get-buffer "cache.flash-cards.ast")))
-(get-cache-path "cache.flash-cards.ast")
-
-(with-current-buffer (get-buffer "untitled")
-  (goto-char (point-min))
-  (print (point))
-  (insert (format "%s" '(one)))
-  (print (point)))
-
-(with-current-buffer (get-buffer "untitled")
-  (goto-char (point-min))
-  (print (point))
-  (insert (format "%s" '(two)))
-  (print (point)))
-
-(with-current-buffer (get-buffer "untitled")
-  (goto-char (point-min))
-  (print (point))
-  (insert (format "%s" '(three)))
-  (delete-char (- (point-max) (point)))
-  (print (point)))
-
-(with-current-buffer "untitled"
-  (insert "'")
-  (insert (format "%S" '(one two three))))
+(length '(""))
+(flashcards/intersectsp '(1) nil)
